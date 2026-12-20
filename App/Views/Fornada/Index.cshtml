@@ -1,0 +1,136 @@
+@using System.Globalization
+@model FornadaViewModel
+@{
+    ViewData["Title"] = "Fornada de Hoje";
+
+    var ptBR = CultureInfo.GetCultureInfo("pt-BR");
+    var diaDaSemana = ptBR.DateTimeFormat.GetDayName(Model.Hoje.DayOfWeek);
+    diaDaSemana = char.ToUpper(diaDaSemana[0], ptBR) + diaDaSemana.Substring(1);
+
+    // No modo de exemplo os formulários vão sem o campo antifalsificação, que depende de cookie.
+    bool? antifalsificacao = !Model.DadosDeExemplo;
+
+    var desenhos = new (TipoPao Tipo, string Nome)[]
+    {
+        (TipoPao.Frances, "Pão francês"),
+        (TipoPao.Sonho, "Sonho"),
+        (TipoPao.Croissant, "Croissant"),
+        (TipoPao.Bolo, "Bolo"),
+        (TipoPao.PaoDeQueijo, "Pão de queijo"),
+        (TipoPao.Broa, "Broa")
+    };
+}
+
+<header class="topo">
+    <div class="topo-conteudo">
+        <h1 class="topo-titulo">
+            <svg class="topo-icone" viewBox="0 0 48 32" aria-hidden="true">
+                <path d="M4 14C4 7 13 3 24 3s20 4 20 11c0 3-2 4-3 5v8a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-8c-1-1-3-2-3-5z" />
+                <path class="topo-icone-corte" d="M15 9l-4 7M25 8l-4 8M35 9l-4 7" />
+            </svg>
+            Fornada de Hoje
+        </h1>
+        <p class="topo-dia">@diaDaSemana</p>
+        <p class="topo-data">
+            <time datetime="@Model.Hoje.ToString("yyyy-MM-dd")">@Model.Hoje.ToString("d 'de' MMMM 'de' yyyy", ptBR)</time>
+        </p>
+
+        <details class="incluir" open="@(Model.Busca != null || Model.AvisoInclusao != null)">
+            <summary class="botao">Incluir produto</summary>
+
+            <form class="incluir-form" method="get" asp-action="Index">
+                <label>
+                    Nome no cadastro
+                    <input type="search" name="busca" minlength="2" maxlength="60" required value="@Model.Busca" />
+                </label>
+                <button class="botao" type="submit">Procurar</button>
+            </form>
+
+            @if (Model.Encontrados.Count > 0)
+            {
+                <form class="incluir-form" method="post" asp-action="Incluir" asp-antiforgery="antifalsificacao">
+                    <label>
+                        Produto
+                        <select name="id">
+                            @foreach (var encontrado in Model.Encontrados)
+                            {
+                                <option value="@encontrado.Id">@encontrado.Nome</option>
+                            }
+                        </select>
+                    </label>
+                    <label>
+                        Desenho
+                        <select name="tipo">
+                            @foreach (var desenho in desenhos)
+                            {
+                                <option value="@desenho.Tipo">@desenho.Nome</option>
+                            }
+                        </select>
+                    </label>
+                    <button class="botao" type="submit">Incluir</button>
+                </form>
+            }
+
+            @if (Model.AvisoInclusao != null)
+            {
+                <p class="aviso" role="alert">@Model.AvisoInclusao</p>
+            }
+        </details>
+    </div>
+</header>
+
+<main class="pagina">
+    @if (Model.Produtos.Count == 0)
+    {
+        <p>Ainda não há produtos para mostrar.</p>
+    }
+    else
+    {
+        <p class="legenda">
+            O número grande é quanto assar hoje. Nas barras:
+            <svg class="legenda-marca" viewBox="0 0 12 12" aria-hidden="true"><rect class="barra-vendeu" width="12" height="12" /></svg> vendeu
+            <svg class="legenda-marca" viewBox="0 0 12 12" aria-hidden="true"><rect class="barra-sobrou" x="1" y="1" width="10" height="10" /></svg> sobrou
+        </p>
+
+        <ul class="produtos">
+            @foreach (var produto in Model.Produtos)
+            {
+                var comAviso = Model.ProdutoComAviso == produto.Id;
+
+                <li class="produto" id="p-@produto.Id">
+                    <partial name="_Assadeira" model="produto.Tipo" />
+                    <h2 class="produto-nome">@produto.Nome</h2>
+                    @if (produto.AssarHoje is int assar)
+                    {
+                        <p class="produto-numero">@assar</p>
+                    }
+                    else
+                    {
+                        <p class="produto-numero">–</p>
+                        <p class="sem-historico">Sem anotação nas últimas quatro semanas.</p>
+                    }
+                    <partial name="_Semanas" model="produto" />
+
+                    <form class="anotar" method="post" asp-action="Salvar" asp-fragment="p-@produto.Id" asp-antiforgery="antifalsificacao">
+                        <input type="hidden" name="id" value="@produto.Id" />
+                        <label>
+                            Assei
+                            <input type="number" name="assei" min="0" max="100000" step="1" inputmode="numeric" required
+                                   value="@(comAviso ? Model.AsseiDigitado : produto.Hoje?.Assou)" />
+                        </label>
+                        <label>
+                            Sobrou
+                            <input type="number" name="sobrou" min="0" max="100000" step="1" inputmode="numeric" required
+                                   value="@(comAviso ? Model.SobrouDigitado : produto.Hoje?.Sobrou)" />
+                        </label>
+                        <button class="botao" type="submit">Salvar</button>
+                    </form>
+                    @if (comAviso)
+                    {
+                        <p class="aviso" role="alert">@Model.Aviso</p>
+                    }
+                </li>
+            }
+        </ul>
+    }
+</main>

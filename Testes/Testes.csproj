@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Programa de console, sem pacotes e sem banco de dados. Rodar: dotnet run -c Debug (ou Release). -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net6.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <!-- Compila os próprios arquivos do app, sem referenciar o App: assim não mexe no App que está rodando. -->
+  <ItemGroup>
+    <Compile Include="..\App\Models\Brasilia.cs" />
+    <Compile Include="..\App\Models\DadosDeExemplo.cs" />
+    <Compile Include="..\App\Models\DtoFornadaDiaria.cs" />
+    <Compile Include="..\App\Models\Fornada.cs" />
+    <Compile Include="..\App\Models\IFornadaDados.cs" />
+    <Compile Include="..\App\VendaERP.Core\Mongo\Entity.cs" />
+    <Compile Include="..\App\VendaERP.Core\Mongo\IEntity.cs" />
+  </ItemGroup>
+
+  <!-- A DLL vem da saída do App na mesma configuração deste build (Debug ou Release). -->
+  <ItemGroup>
+    <Reference Include="MongoDB.Bson">
+      <HintPath>..\App\bin\$(Configuration)\$(TargetFramework)\MongoDB.Bson.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="ConferirMongoBson" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('..\App\bin\$(Configuration)\$(TargetFramework)\MongoDB.Bson.dll')"
+           Text="Compile o App em $(Configuration) antes: falta a MongoDB.Bson.dll." />
+  </Target>
+
+</Project>

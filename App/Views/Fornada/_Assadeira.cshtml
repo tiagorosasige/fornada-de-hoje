@@ -1,0 +1,86 @@
+@model TipoPao
+
+<svg class="assadeira" viewBox="0 0 200 150" aria-hidden="true">
+    @* Assadeira vista de cima: alças, borda e fundo *@
+    <rect class="forma" x="1.5" y="55" width="14" height="40" rx="5" />
+    <rect class="forma" x="184.5" y="55" width="14" height="40" rx="5" />
+    <rect class="forma" x="10" y="6" width="180" height="138" rx="14" />
+    <rect class="forma-fundo" x="19" y="15" width="162" height="120" rx="8" />
+
+    @switch (Model)
+    {
+        case TipoPao.Frances:
+            foreach (var y in new[] { 45, 105 })
+            {
+                foreach (var x in new[] { 49, 100, 151 })
+                {
+                    <g transform="translate(@x @y)">
+                        <ellipse class="pao" rx="21" ry="27" />
+                        <path class="risco" d="M-7 17 C-6 4 1 -10 9 -18" />
+                    </g>
+                }
+            }
+            break;
+
+        case TipoPao.Sonho:
+            foreach (var y in new[] { 46, 104 })
+            {
+                foreach (var x in new[] { 50, 100, 150 })
+                {
+                    <g transform="translate(@x @y)">
+                        <circle class="pao" r="23" />
+                        <path class="recheio" d="M-15 2 Q-7 -6 0 1 T15 0" />
+                        <path class="acucar" d="M-8 -13h0 M6 -15h0 M13 -8h0 M-13 12h0 M1 13h0 M11 11h0" />
+                    </g>
+                }
+            }
+            break;
+
+        case TipoPao.Croissant:
+            foreach (var y in new[] { 45, 104 })
+            {
+                foreach (var x in new[] { 60, 140 })
+                {
+                    <g transform="translate(@x @y)">
+                        <path class="pao" d="M-34 16 C-36 -6 -18 -20 0 -20 C18 -20 36 -6 34 16 C26 17 20 12 17 6 C7 11 -7 11 -17 6 C-20 12 -26 17 -34 16 Z" />
+                        <path class="risco" d="M-17 6 Q-19 -6 -12 -16 M17 6 Q19 -6 12 -16 M-5 9 Q-8 -6 0 -19 M7 9 Q9 -4 4 -19" />
+                    </g>
+                }
+            }
+            break;
+
+        case TipoPao.Bolo:
+            <g transform="translate(100 75)">
+                <circle class="pao" r="54" />
+                <path class="risco" d="M0 -54V-19 M0 54V19 M-54 0H-19 M54 0H19 M-38 -38L-13 -13 M38 38L13 13 M-38 38L-13 13 M38 -38L13 -13" />
+                <circle class="forma-fundo" r="19" />
+            </g>
+            break;
+
+        case TipoPao.PaoDeQueijo:
+            foreach (var y in new[] { 37, 75, 113 })
+            {
+                foreach (var x in new[] { 43, 81, 119, 157 })
+                {
+                    <g transform="translate(@x @y)">
+                        <circle class="pao" r="15" />
+                        <path class="migalha" d="M-6 -3h0 M4 -6h0 M2 5h0 M7 2h0" />
+                    </g>
+                }
+            }
+            break;
+
+        case TipoPao.Broa:
+            foreach (var y in new[] { 46, 104 })
+            {
+                foreach (var x in new[] { 50, 100, 150 })
+                {
+                    <g transform="translate(@x @y)">
+                        <circle class="pao" r="23" />
+                        <path class="risco" d="M-11 -9 L-2 -1 L-10 10 M-2 -1 L12 -10 M-2 -1 L11 9" />
+                    </g>
+                }
+            }
+            break;
+    }
+</svg>

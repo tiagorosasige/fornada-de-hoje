@@ -1,0 +1,37 @@
+@using System.Globalization
+@model ProdutoFornada
+@{
+    const int Altura = 56;
+
+    var barras = Model.Semanas
+        .Select(s => (Semana: s, Rotulo: s.Dia.ToString("dd/MM", CultureInfo.InvariantCulture), Hoje: false))
+        .ToList();
+    if (Model.Hoje != null)
+    {
+        barras.Add((Model.Hoje, "hoje", true));
+    }
+
+    // A maior fornada do produto ocupa a altura toda.
+    var maior = Math.Max(1, barras.Select(b => b.Semana.Assou).DefaultIfEmpty().Max());
+}
+
+<ol class="semanas">
+    @foreach (var (semana, rotulo, hoje) in barras)
+    {
+        var total = (int)Math.Round((double)Altura * semana.Assou / maior);
+        var cheia = (int)Math.Round((double)Altura * semana.Vendeu / maior);
+        var resumo = $"{rotulo}: assou {semana.Assou}, vendeu {semana.Vendeu}, sobrou {semana.Sobrou}";
+
+        <li class="@(hoje ? "semana-hoje" : null)" title="@resumo">
+            <svg class="barra" viewBox="0 0 24 60" role="img" aria-label="@resumo">
+                @if (semana.Sobrou > 0)
+                {
+                    <rect class="barra-sobrou" x="3" y="@(58 - total)" width="18" height="@total" />
+                }
+                <rect class="barra-vendeu" x="2" y="@(58 - cheia)" width="20" height="@cheia" />
+                <path class="barra-base" d="M0 59H24" />
+            </svg>
+            <span class="semana-dia" aria-hidden="true">@rotulo</span>
+        </li>
+    }
+</ol>

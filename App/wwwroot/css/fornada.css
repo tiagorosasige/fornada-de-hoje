@@ -1,0 +1,286 @@
+@font-face {
+    font-family: "Inter";
+    font-weight: 400;
+    font-display: swap;
+    src: url("../fontes/Inter-400.ttf") format("truetype");
+}
+
+@font-face {
+    font-family: "Inter";
+    font-weight: 600;
+    font-display: swap;
+    src: url("../fontes/Inter-600.ttf") format("truetype");
+}
+
+@font-face {
+    font-family: "Inter";
+    font-weight: 800;
+    font-display: swap;
+    src: url("../fontes/Inter-800.ttf") format("truetype");
+}
+
+:root {
+    --fundo: #fff;
+    --texto: #2b1607;
+    --trigo: #edc25c;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: "Inter", system-ui, sans-serif;
+}
+
+.topo {
+    border-bottom: 3px solid var(--texto);
+}
+
+.topo-conteudo,
+.pagina {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 1.25rem 1rem;
+}
+
+.topo-titulo {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.topo-icone {
+    width: 2.25rem;
+    height: 1.5rem;
+    fill: var(--trigo);
+}
+
+.topo-icone-corte {
+    fill: none;
+    stroke: var(--texto);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+}
+
+.topo-dia {
+    margin: .25rem 0 0;
+    font-size: clamp(2.5rem, 11vw, 6rem);
+    font-weight: 800;
+    line-height: 1.05;
+}
+
+.topo-data {
+    margin: .25rem 0 0;
+    font-size: 1.125rem;
+}
+
+.legenda {
+    margin: 0 0 1.5rem;
+}
+
+.legenda-marca {
+    width: .8rem;
+    height: .8rem;
+    margin-left: .6rem;
+}
+
+.produtos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 2.5rem 2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.produto {
+    text-align: center;
+}
+
+.assadeira {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto;
+    stroke: var(--texto);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.forma,
+.forma-fundo {
+    fill: var(--fundo);
+}
+
+.pao {
+    fill: var(--trigo);
+}
+
+.risco,
+.recheio {
+    fill: none;
+}
+
+.recheio {
+    stroke-width: 5;
+}
+
+.acucar {
+    stroke: var(--fundo);
+    stroke-width: 3;
+}
+
+.migalha {
+    stroke-width: 2.5;
+}
+
+.produto-nome {
+    margin: .75rem 0 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.produto-numero {
+    margin: 0;
+    font-size: 5.5rem;
+    font-weight: 800;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+
+.semanas {
+    display: flex;
+    justify-content: center;
+    gap: .75rem;
+    margin: .5rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.barra {
+    display: block;
+    width: 24px;
+    height: 60px;
+    margin: 0 auto;
+}
+
+.barra-vendeu {
+    fill: var(--texto);
+}
+
+.barra-sobrou {
+    fill: none;
+    stroke: var(--texto);
+    stroke-width: 2;
+}
+
+.barra-base {
+    stroke: var(--texto);
+    stroke-width: 2;
+}
+
+.semana-dia {
+    font-size: .75rem;
+}
+
+.semana-hoje {
+    padding-left: .75rem;
+    border-left: 2px solid var(--texto);
+    font-weight: 800;
+}
+
+.sem-historico {
+    margin: 0;
+    font-size: .85rem;
+}
+
+.anotar {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: .5rem;
+    margin-top: .75rem;
+}
+
+label {
+    display: flex;
+    flex-direction: column;
+    gap: .2rem;
+    font-size: .85rem;
+    font-weight: 600;
+    text-align: left;
+}
+
+input,
+select,
+.botao {
+    min-height: 2.5rem;
+    border: 2px solid var(--texto);
+    border-radius: 6px;
+    background: var(--fundo);
+    color: var(--texto);
+    font: inherit;
+    font-size: 1rem;
+}
+
+input,
+select {
+    padding: 0 .5rem;
+}
+
+.anotar input {
+    width: 4.75rem;
+}
+
+.botao {
+    padding: 0 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.botao:hover {
+    background: var(--texto);
+    color: var(--fundo);
+}
+
+.incluir {
+    margin-top: 1rem;
+}
+
+.incluir summary {
+    display: inline-block;
+    line-height: 2.25rem;
+    list-style: none;
+}
+
+.incluir summary::-webkit-details-marker {
+    display: none;
+}
+
+.incluir-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: .75rem;
+    margin-top: .75rem;
+}
+
+.aviso {
+    flex-basis: 100%;
+    margin: .75rem 0 0;
+    padding: .5rem .75rem;
+    border: 3px solid var(--texto);
+    border-radius: 6px;
+    font-weight: 600;
+    text-align: left;
+}
