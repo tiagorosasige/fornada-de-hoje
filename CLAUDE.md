@@ -1,6 +1,6 @@
 # Fornada de hoje
 
-App simples para padaria, feito sobre o modelo de telas do Venda ERP (ASP.NET Core MVC, .NET 6).
+App simples para padaria, feito sobre o modelo de telas do Venda ERP (ASP.NET Core MVC, .NET 8).
 Uma tela só, que diz quanto assar hoje de cada produto, olhando o que vendeu e o que sobrou nos
 mesmos dias da semana.
 
@@ -12,9 +12,9 @@ mesmos dias da semana.
 ## O que pode ser alterado
 
 - Trabalhe só nesta pasta (`fornada-de-hoje`).
-- Não altere a pasta `App/VendaERP.Core`.
-- Em `App/Program.cs`, não altere as linhas de `DBSettings` e `DBAccess`.
-- Não abra o `appsettings.json` (nem a cópia em `App/bin`). Buscas na pasta também devem deixá-lo de fora.
+- Não altere a pasta `App/VendaERP.Core` (inclui `Security/`) nem o arquivo `App/GlobalData.cs`.
+- Em `App/Program.cs`, não altere as linhas de `DBSettings`, `ConexoesPorLicenca`, `DBAccess` e `LicencaMiddleware`.
+- Não abra o `appsettings.Local.json` nem o `appsettings.json` (nem cópias em `App/bin`). Buscas na pasta também devem deixá-los de fora.
 
 ## Como trabalhar
 
