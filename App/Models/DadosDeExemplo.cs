@@ -88,6 +88,11 @@ namespace App.Models
                     return Inclusao.JaNaTela;
                 }
 
+                if (_tela.Count >= LimitesDaFornada.MaximoNaTela)
+                {
+                    return Inclusao.TelaCheia;
+                }
+
                 _tela.Add(new NaTela { Id = produtoId, Tipo = tipo });
                 return Inclusao.Incluido;
             }

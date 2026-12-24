@@ -31,6 +31,12 @@ namespace App.Controllers
                 return Tela(new FornadaViewModel { Busca = busca, AvisoInclusao = "Escreva pelo menos 2 letras do nome." });
             }
 
+            // O que passar do tamanho do campo da tela é cortado antes de buscar e de mostrar.
+            if (busca.Length > LimitesDaFornada.MaximoDaBusca)
+            {
+                busca = busca[..LimitesDaFornada.MaximoDaBusca].Trim();
+            }
+
             var encontrados = _dados.Buscar(busca, MaximoNaBusca);
 
             return Tela(new FornadaViewModel
@@ -44,7 +50,7 @@ namespace App.Controllers
         [HttpPost("salvar")]
         public IActionResult Salvar(string? id, int? assei, int? sobrou)
         {
-            if (string.IsNullOrEmpty(id))
+            if (string.IsNullOrEmpty(id) || id.Length > LimitesDaFornada.MaximoDoId)
             {
                 return NotFound();
             }
@@ -72,7 +78,7 @@ namespace App.Controllers
         [HttpPost("produto")]
         public IActionResult Incluir(string? id, TipoPao tipo)
         {
-            if (string.IsNullOrEmpty(id) || !Enum.IsDefined(tipo))
+            if (string.IsNullOrEmpty(id) || id.Length > LimitesDaFornada.MaximoDoId || !Enum.IsDefined(tipo))
             {
                 return Tela(new FornadaViewModel { AvisoInclusao = "Escolha o produto e o desenho." });
             }
@@ -81,6 +87,7 @@ namespace App.Controllers
             {
                 Inclusao.Incluido => VoltarPara(id),
                 Inclusao.JaNaTela => Tela(new FornadaViewModel { AvisoInclusao = "Esse produto já está na tela." }),
+                Inclusao.TelaCheia => Tela(new FornadaViewModel { AvisoInclusao = $"A tela já tem {LimitesDaFornada.MaximoNaTela} produtos, que é o máximo." }),
                 _ => Tela(new FornadaViewModel { AvisoInclusao = "Esse produto não está no cadastro." })
             };
         }

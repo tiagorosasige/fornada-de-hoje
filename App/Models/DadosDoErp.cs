@@ -28,24 +28,34 @@ namespace App.Models
         {
             var dias = new[] { 28, 21, 14, 7, 0 }.Select(n => Texto(hoje.AddDays(-n))).ToList();
 
-            // As anotações dos cinco dias, mais os registros de inclusão, que dizem quem está na tela.
+            // Os registros de inclusão dizem quem está na tela. A inclusão respeita o mesmo teto.
             var filtro = Builders<DtoFornadaDiaria>.Filter;
-            var registros = Diario
-                .Find(filtro.In(r => r.Dia, dias) | filtro.Ne(r => r.Desenho, null))
-                .ToList();
-
-            var desenhos = registros
-                .Where(r => r.Desenho != null)
+            var desenhos = Diario
+                .Find(filtro.Ne(r => r.Desenho, null))
+                .Limit(LimitesDaFornada.MaximoNaTela)
+                .Project(r => new { r.ProdutoID, r.Desenho })
+                .ToList()
                 .GroupBy(r => r.ProdutoID)
                 .ToDictionary(g => g.Key, g => g.First().Desenho);
 
-            var anotacoes = registros
-                .Where(r => r.Assou != null && r.Sobrou != null)
+            var ids = desenhos.Keys.ToList();
+            if (ids.Count == 0)
+            {
+                return new List<ProdutoFornada>();
+            }
+
+            // As anotações dos cinco dias, só dos produtos da tela: no máximo uma por produto e por dia.
+            var anotacoes = Diario
+                .Find(filtro.In(r => r.ProdutoID, ids) & filtro.In(r => r.Dia, dias)
+                    & filtro.Ne(r => r.Assou, null) & filtro.Ne(r => r.Sobrou, null))
+                .Limit(ids.Count * dias.Count)
+                .Project(r => new { r.ProdutoID, r.Dia, r.Assou, r.Sobrou })
+                .ToList()
                 .ToDictionary(r => (r.ProdutoID, r.Dia));
 
-            var ids = desenhos.Keys.ToList();
             var produtos = Cadastro
                 .Find(Builders<DtoProduto>.Filter.In(p => p.Id, ids))
+                .Limit(ids.Count)
                 .Project(p => new { p.Id, p.Nome })
                 .ToList();
 
@@ -109,6 +119,14 @@ namespace App.Models
             if (NaTela(produtoId))
             {
                 return Inclusao.JaNaTela;
+            }
+
+            // A contagem é feita no banco e para no teto.
+            var naTela = Diario.CountDocuments(Builders<DtoFornadaDiaria>.Filter.Ne(r => r.Desenho, null),
+                new CountOptions { Limit = LimitesDaFornada.MaximoNaTela });
+            if (naTela >= LimitesDaFornada.MaximoNaTela)
+            {
+                return Inclusao.TelaCheia;
             }
 
             Gravar(produtoId, hoje, Builders<DtoFornadaDiaria>.Update.Set(r => r.Desenho, tipo.ToString()));
